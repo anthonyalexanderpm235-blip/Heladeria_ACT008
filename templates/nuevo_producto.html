@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuevo producto | Heladería</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
+
 <body>
 
     <aside class="sidebar">
@@ -50,47 +51,42 @@
 
                 <div style="margin-bottom: 18px;">
                     <label>Nombre del helado</label>
-                    <input type="text" name="nombre" required
-                        placeholder="Ejemplo: Helado de chocolate"
+                    <input type="text" name="nombre" required placeholder="Ejemplo: Helado de chocolate"
                         style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
                 </div>
 
                 <div style="margin-bottom: 18px;">
                     <label>Sabor</label>
-                    <input type="text" name="sabor" required
-                        placeholder="Ejemplo: Chocolate"
+                    <input type="text" name="sabor" required placeholder="Ejemplo: Chocolate"
                         style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
                 </div>
 
                 <div style="margin-bottom: 18px;">
                     <label>Presentación</label>
-                    <input type="text" name="presentacion" required
-                        placeholder="Ejemplo: Vaso mediano"
+                    <input type="text" name="presentacion" required placeholder="Ejemplo: Vaso mediano"
                         style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
                 </div>
 
                 <div style="margin-bottom: 18px;">
                     <label>Precio ($)</label>
-                    <input type="number" name="precio" required min="0.01" step="0.01"
-                        placeholder="Ejemplo: 1.50"
+                    <input type="number" name="precio" required min="0.01" step="0.01" placeholder="Ejemplo: 1.50"
                         style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
                 </div>
 
                 <div style="margin-bottom: 18px;">
                     <label>Stock</label>
-                    <input type="number" name="stock" required min="0"
-                        placeholder="Cantidad disponible"
+                    <input type="number" name="stock" required min="0" placeholder="Cantidad disponible"
                         style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
                 </div>
 
-<div style="margin-bottom: 18px;">
-    <label>Imagen del producto</label>
-    <input type="file" name="imagen" accept=".png,.jpg,.jpeg,.webp"
-        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
-    <small style="color:#927c69;">
-        Formatos permitidos: PNG, JPG, JPEG y WEBP. Máximo 5 MB.
-    </small>
-</div>
+                <div style="margin-bottom: 18px;">
+                    <label>Imagen del producto</label>
+                    <input type="file" name="imagen" accept=".png,.jpg,.jpeg,.webp"
+                        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
+                    <small style="color:#927c69;">
+                        Formatos permitidos: PNG, JPG, JPEG y WEBP. Máximo 5 MB.
+                    </small>
+                </div>
 
                 <div style="margin-bottom: 25px;">
                     <label>Estado</label>
@@ -105,8 +101,7 @@
                     Guardar producto
                 </button>
 
-                <a href="/productos"
-                    style="margin-left:12px; color:#6b503c; text-decoration:none;">
+                <a href="/productos" style="margin-left:12px; color:#6b503c; text-decoration:none;">
                     Cancelar
                 </a>
 
@@ -117,4 +112,5 @@
     </main>
 
 </body>
+
 </html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heladería | Inventario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Heladería</h2>
+            <span>Panel administrativo</span>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('productos') }}">Productos</a>
+            <a href="{{ url_for('inventario') }}" class="active">Inventario</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Sistema de administración
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p>Administración</p>
+                <h1>Control de inventario</h1>
+            </div>
+            <span class="user-label">Administrador</span>
+        </header>
+
+        <section class="welcome">
+            <h2>Inventario de helados</h2>
+            <p>Consulta las existencias y el estado de tus productos.</p>
+        </section>
+
+        <section class="products-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Existencias registradas</h2>
+                    <p>Productos almacenados en el sistema.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Sabor</th>
+                            <th>Presentación</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for producto in productos %}
+                        <tr>
+                            <td>{{ producto[0] }}</td>
+                            <td>{{ producto[1] }}</td>
+                            <td>{{ producto[2] }}</td>
+                            <td>{{ producto[3] }}</td>
+                            <td>
+                                {{ producto[4] }}
+                                {% if producto[4] == 0 %}
+                                <span class="stock-agotado">Agotado</span>
+                                {% elif producto[4] <= 5 %} <span class="stock-bajo">Stock bajo</span>
+                                    {% else %}
+                                    <span class="stock-disponible">Disponible</span>
+                                    {% endif %}
+                            </td>
+
+                            <td>
+                                {% if producto[5] == 1 %}
+                                <span class="estado-activo">Activo</span>
+                                {% else %}
+                                <span class="estado-inactivo">Inactivo</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6">
+                                No hay productos registrados en el inventario.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

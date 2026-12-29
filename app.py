@@ -42,26 +42,38 @@ def inicio():
     try:
         cursor = mysql.connection.cursor()
 
+        # Obtener estadísticas generales
         cursor.execute("""
             SELECT
                 COUNT(*) AS total_productos,
-                COALESCE(SUM(CASE WHEN estado = 1 THEN 1 ELSE 0 END), 0) AS productos_activos,
-                COALESCE(SUM(stock), 0) AS total_stock
+                COALESCE(SUM(CASE WHEN estado = 1 THEN 1 ELSE 0 END), 0),
+                COALESCE(SUM(stock), 0)
             FROM helados
         """)
 
         datos = cursor.fetchone()
-        cursor.close()
 
         total_productos = datos[0]
         productos_activos = datos[1]
         total_stock = datos[2]
 
+        # Obtener los últimos productos registrados
+        cursor.execute("""
+            SELECT id, nombre, sabor, presentacion, precio, stock, estado, imagen
+            FROM helados
+            ORDER BY id DESC
+            LIMIT 5
+        """)
+
+        ultimos_productos = cursor.fetchall()
+        cursor.close()
+
         return render_template(
             'index.html',
             total_productos=total_productos,
             productos_activos=productos_activos,
-            total_stock=total_stock
+            total_stock=total_stock,
+            ultimos_productos=ultimos_productos
         )
 
     except Exception as e:
@@ -90,7 +102,25 @@ def productos():
     except Exception as e:
         return f"Error al cargar los productos: {e}", 500
     
-# Registrar nuevo producto
+@app.route('/inventario')
+def inventario():
+    try:
+        cursor = mysql.connection.cursor()
+        cursor.execute("""
+            SELECT id, nombre, sabor, presentacion, stock, estado
+            FROM helados
+            ORDER BY nombre ASC
+        """)
+        lista_inventario = cursor.fetchall()
+        cursor.close()
+
+        return render_template(
+            'inventario.html',
+            productos=lista_inventario
+        )
+
+    except Exception as e:
+        return f"Error al cargar el inventario: {e}", 500
 
 # Registrar nuevo producto
 @app.route('/productos/nuevo', methods=['GET', 'POST'])
