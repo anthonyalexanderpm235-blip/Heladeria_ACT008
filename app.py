@@ -1,10 +1,10 @@
 from flask import Flask, render_template, request, redirect, url_for
-from werkzeug.utils import secure_filename
-import os
 from flask_mysqldb import MySQL
 from dotenv import load_dotenv
+from PIL import Image
 import os
 import uuid
+from PIL import Image
 # Cargar las variables del archivo .env
 load_dotenv()
 
@@ -18,11 +18,24 @@ app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024
 
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp'}
 # Validar extensiones de imágenes
-def archivo_permitido(nombre):
-    return (
-        '.' in nombre and
-        nombre.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
-    )
+def archivo_permitido(archivo):
+    if not archivo or not archivo.filename:
+        return False
+
+    extension = archivo.filename.rsplit('.', 1)[-1].lower()
+
+    if extension not in ALLOWED_EXTENSIONS:
+        return False
+
+    try:
+        imagen = Image.open(archivo)
+        imagen.verify()
+        archivo.seek(0)
+        return True
+
+    except Exception:
+        archivo.seek(0)
+        return False
 
 # Configurar la conexión con MySQL
 app.config['MYSQL_HOST'] = os.getenv('DB_HOST')
@@ -137,7 +150,7 @@ def nuevo_producto():
 
         archivo = request.files.get('imagen')
         nombre_imagen = None
-
+        ruta_imagen = None
         try:
             precio = float(precio)
             stock = int(stock)
@@ -152,8 +165,9 @@ def nuevo_producto():
             # Procesar imagen si se seleccionó una
             if archivo and archivo.filename:
 
-                if not archivo_permitido(archivo.filename):
-                    return "Formato de imagen no permitido.", 400
+                if not archivo_permitido(archivo):
+                    return "El archivo no es una imagen válida o su formato no está permitido.", 400
+
 
                 extension = archivo.filename.rsplit('.', 1)[1].lower()
 
@@ -188,13 +202,15 @@ def nuevo_producto():
             return "El precio y el stock deben tener valores numéricos válidos.", 400
 
         except Exception as e:
-            return f"Error al registrar el producto: {e}", 500
+            if ruta_imagen and os.path.exists(ruta_imagen):
+                os.remove(ruta_imagen)
+
+            print(f"Error al registrar el producto: {e}")
+            return "Ocurrió un error al registrar el producto. Inténtalo nuevamente.", 500
 
     return render_template('nuevo_producto.html')
-
 # Editar producto existente
 
-# Editar producto existente
 @app.route('/productos/editar/<int:id>', methods=['GET', 'POST'])
 def editar_producto(id):
 
@@ -224,6 +240,7 @@ def editar_producto(id):
         archivo = request.files.get('imagen')
         imagen_anterior = producto[7]
         nombre_imagen = imagen_anterior
+        ruta_imagen = None
 
         try:
             precio = float(precio)
@@ -241,9 +258,9 @@ def editar_producto(id):
             # Procesar nueva imagen si se seleccionó una
             if archivo and archivo.filename:
 
-                if not archivo_permitido(archivo.filename):
+                if not archivo_permitido(archivo):
                     cursor.close()
-                    return "Formato de imagen no permitido.", 400
+                    return "El archivo no es una imagen válida o su formato no está permitido.", 400
 
                 extension = archivo.filename.rsplit('.', 1)[1].lower()
                 nombre_imagen = f"{uuid.uuid4().hex}.{extension}"
@@ -292,11 +309,14 @@ def editar_producto(id):
             return "El precio y el stock deben ser numéricos válidos.", 400
 
         except Exception as e:
+            if ruta_imagen and os.path.exists(ruta_imagen):
+                os.remove(ruta_imagen)
+
+            print(f"Error al editar el producto: {e}")
             cursor.close()
-            return f"Error al editar el producto: {e}", 500
+            return "Ocurrió un error al editar el producto. Inténtalo nuevamente.", 500
 
     cursor.close()
-
     return render_template('editar_producto.html', producto=producto)
 
 # Eliminar producto
