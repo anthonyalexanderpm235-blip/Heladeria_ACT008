@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heladería | Panel administrativo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Heladería</h2>
+            <span>Panel administrativo</span>
+        </div>
+
+        <nav>
+            <a href="/" class="active">Inicio</a>
+            <a href="{{ url_for('productos') }}">Productos</a>
+            <a href="#inventario">Inventario</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Sistema de administración
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p>Administración</p>
+                <h1>Panel principal</h1>
+            </div>
+            <span class="user-label">Administrador</span>
+        </header>
+
+        <section class="welcome">
+            <h2>¡Bienvenido a nuestra heladería!</h2>
+            <p>Administra tus productos y mantén el inventario organizado.</p>
+        </section>
+
+        
+<section class="summary">
+
+    <div class="summary-card">
+        <span>Productos registrados</span>
+        <h3>{{ total_productos }}</h3>
+        <p>Productos en el sistema</p>
+    </div>
+
+    <div class="summary-card">
+        <span>Productos disponibles</span>
+        <h3>{{ productos_activos }}</h3>
+        <p>Productos activos</p>
+    </div>
+
+    <div class="summary-card">
+        <span>Inventario</span>
+        <h3>{{ total_stock }}</h3>
+        <p>Unidades registradas</p>
+    </div>
+
+</section>
+
+
+        <section class="products-section" id="productos">
+            <div class="section-heading">
+                <div>
+                    <h2>Gestión de productos</h2>
+                    <p>Administra los helados de tu negocio.</p>
+                </div>
+
+                <button class="btn-primary" type="button">
+                    + Nuevo producto
+                </button>
+            </div>
+
+            <div class="empty-state">
+                <h3>Aún no hay productos registrados</h3>
+                <p>Cuando registres tus primeros helados aparecerán aquí.</p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo producto | Heladería</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Heladería</h2>
+            <span>Panel administrativo</span>
+        </div>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/productos" class="active">Productos</a>
+            <a href="/productos">Inventario</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Sistema de administración
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p>Administración</p>
+                <h1>Nuevo producto</h1>
+            </div>
+
+            <span class="user-label">Administrador</span>
+        </header>
+
+        <section class="products-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Registrar helado</h2>
+                    <p>Completa los datos del nuevo producto.</p>
+                </div>
+            </div>
+
+            <form action="/productos/nuevo" method="POST" enctype="multipart/form-data">
+
+                <div style="margin-bottom: 18px;">
+                    <label>Nombre del helado</label>
+                    <input type="text" name="nombre" required
+                        placeholder="Ejemplo: Helado de chocolate"
+                        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
+                </div>
+
+                <div style="margin-bottom: 18px;">
+                    <label>Sabor</label>
+                    <input type="text" name="sabor" required
+                        placeholder="Ejemplo: Chocolate"
+                        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
+                </div>
+
+                <div style="margin-bottom: 18px;">
+                    <label>Presentación</label>
+                    <input type="text" name="presentacion" required
+                        placeholder="Ejemplo: Vaso mediano"
+                        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
+                </div>
+
+                <div style="margin-bottom: 18px;">
+                    <label>Precio ($)</label>
+                    <input type="number" name="precio" required min="0.01" step="0.01"
+                        placeholder="Ejemplo: 1.50"
+                        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
+                </div>
+
+                <div style="margin-bottom: 18px;">
+                    <label>Stock</label>
+                    <input type="number" name="stock" required min="0"
+                        placeholder="Cantidad disponible"
+                        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
+                </div>
+
+<div style="margin-bottom: 18px;">
+    <label>Imagen del producto</label>
+    <input type="file" name="imagen" accept=".png,.jpg,.jpeg,.webp"
+        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
+    <small style="color:#927c69;">
+        Formatos permitidos: PNG, JPG, JPEG y WEBP. Máximo 5 MB.
+    </small>
+</div>
+
+                <div style="margin-bottom: 25px;">
+                    <label>Estado</label>
+                    <select name="estado"
+                        style="display:block; width:100%; padding:12px; margin-top:8px; border:1px solid #d8cbbb; border-radius:7px;">
+                        <option value="1">Activo</option>
+                        <option value="0">Inactivo</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Guardar producto
+                </button>
+
+                <a href="/productos"
+                    style="margin-left:12px; color:#6b503c; text-decoration:none;">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

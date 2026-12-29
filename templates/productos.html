@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Heladería</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Heladería</h2>
+            <span>Panel administrativo</span>
+        </div>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/productos" class="active">Productos</a>
+            <a href="/productos">Inventario</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Sistema de administración
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p>Administración</p>
+                <h1>Productos</h1>
+            </div>
+
+            <span class="user-label">Administrador</span>
+        </header>
+
+        <section class="products-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Listado de helados</h2>
+                    <p>Consulta los productos registrados en el sistema.</p>
+                </div>
+
+                <a href="{{ url_for('nuevo_producto') }}" class="btn-primary"
+                    style="text-decoration: none; display: inline-block;">
+                    + Nuevo producto
+                </a>
+            </div>
+
+            {% if productos %}
+
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+
+                    <thead>
+                        <tr style="background-color: #eee5d8;">
+                            <th style="padding: 14px;">ID</th>
+                            <th style="padding: 14px;">Imagen</th>
+                            <th style="padding: 14px;">Nombre</th>
+                            <th style="padding: 14px;">Sabor</th>
+                            <th style="padding: 14px;">Presentación</th>
+                            <th style="padding: 14px;">Precio</th>
+                            <th style="padding: 14px;">Stock</th>
+                            <th style="padding: 14px;">Estado</th>
+                            <th style="padding: 14px;">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for producto in productos %}
+                        <tr style="border-bottom: 1px solid #eee5d8;">
+                            <td style="padding: 14px;">{{ producto[0] }}</td>
+                            <td style="padding: 14px;">
+                                {% if producto[7] %}
+                                <img src="{{ url_for('static', filename='uploads/' + producto[7]) }}"
+                                    alt="{{ producto[1] }}"
+                                    style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
+                                {% else %}
+                                <span style="color:#927c69;">Sin imagen</span>
+                                {% endif %}
+                            </td>
+                            <td style="padding: 14px;">{{ producto[1] }}</td>
+                            <td style="padding: 14px;">{{ producto[2] }}</td>
+                            <td style="padding: 14px;">{{ producto[3] }}</td>
+                            <td style="padding: 14px;">${{ producto[4] }}</td>
+                            <td style="padding: 14px;">{{ producto[5] }}</td>
+                            <td style="padding: 14px;">
+                                {% if producto[6] == 1 %}
+                                Activo
+                                {% else %}
+                                Inactivo
+                                {% endif %}
+                            </td>
+                            <td style="padding: 14px;">
+
+                                <a href="{{ url_for('editar_producto', id=producto[0]) }}"
+                                    style="color: #6b503c; text-decoration: none; margin-right: 10px;">
+                                    Editar
+                                </a>
+
+
+                                <form action="{{ url_for('eliminar_producto', id=producto[0]) }}" method="POST"
+                                    style="display:inline;">
+
+                                    <button type="submit" onclick="return confirm('¿Deseas eliminar este producto?')">
+                                        Eliminar
+                                    </button>
+
+                                </form>
+
+
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>Aún no hay productos registrados</h3>
+                <p>Cuando registres tus primeros helados aparecerán aquí.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
